@@ -854,10 +854,10 @@ div.lazy {
     --navbar-border: #e7e4dc;
     --border-color: #e7e4dc;
     --timeline-line: #e7e4dc;
-    --timeline-dot-border: #1f5fa6;
-    --link-color: #1f5fa6;
-    --link-hover: #154579;
-    --accent-soft: #e8f0fa;
+    --timeline-dot-border: #2b4c7e;
+    --link-color: #2b4c7e;
+    --link-hover: #1a3156;
+    --accent-soft: #edf1f6;
     --hover-bg: #efede7;
     --active-bg: #e7e4dc;
     --research-pos: #1c2430;
@@ -884,10 +884,10 @@ div.lazy {
     --research-pos: #f1f3f6;
     --research-title: #e2e6eb;
     --research-detail: #c3cad3;
-    --link-color: #8ab8f0;
-    --link-hover: #b5d3f7;
-    --accent-soft: rgba(138, 184, 240, 0.14);
-    --timeline-dot-border: #8ab8f0;
+    --link-color: #9cb6da;
+    --link-hover: #c3d3ea;
+    --accent-soft: rgba(156, 182, 218, 0.14);
+    --timeline-dot-border: #9cb6da;
 }
 
 /* Page background (Bootstrap's .bg-light on <body>) */
@@ -1061,35 +1061,8 @@ a.badge-dark:hover {
 }
 
 /* ------------------------------------------------------------
-   Polish: clearer blue accent, small professional details
+   Polish: contact pills, photo frame, sub-headings
    ------------------------------------------------------------ */
-
-/* Thin accent rule across the top of the page */
-.navbar {
-    border-top: 3px solid var(--link-color);
-}
-
-/* Active page: blue underline instead of only bold */
-.navbar-nav .nav-item.active .nav-link {
-    box-shadow: inset 0 -2px 0 var(--link-color);
-}
-
-/* Name: a short accent rule underneath */
-.card .h1 {
-    padding-bottom: 0.4rem;
-    margin-bottom: 0.9rem;
-    background-image: linear-gradient(var(--link-color), var(--link-color));
-    background-size: 2.5rem 3px;
-    background-repeat: no-repeat;
-    background-position: left bottom;
-}
-
-/* Section headers: blue icons, light tinted band */
-h6.border-bottom {
-    background-color: var(--accent-soft);
-    border-top-left-radius: 0.6rem;
-    border-top-right-radius: 0.6rem;
-}
 
 /* Social / contact links as quiet pills */
 .card-body > .row:last-child a {
@@ -1104,36 +1077,6 @@ h6.border-bottom {
     border-color: var(--link-color);
     background-color: var(--accent-soft);
     text-decoration: none;
-}
-
-/* Timeline dots filled with the accent */
-.research-entry::before {
-    background: var(--link-color);
-    border-color: var(--link-color);
-    box-shadow: 0 0 0 3px var(--accent-soft);
-}
-
-/* Year labels on Research / Projects pages */
-.tracking-wider.text-muted,
-#navbar-year .nav-link.active {
-    color: var(--link-color) !important;
-}
-
-#navbar-year .nav-link.active {
-    background-color: var(--accent-soft) !important;
-}
-
-/* Paper / project link badges in the accent blue */
-.badge-dark {
-    background-color: var(--link-color) !important;
-}
-
-a.badge-dark:hover {
-    background-color: var(--link-hover) !important;
-}
-
-[data-theme="dark"] .badge-dark {
-    color: #0f141b !important;
 }
 
 /* Profile photo: cleaner frame */
