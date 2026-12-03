@@ -78,11 +78,8 @@ education:
   - name: "American International University–Bangladesh (AIUB)"
     logo: /assets/images/badges/aiub.png
     position: >-
-      B.Sc. in Computer Science & Engineering (Major: Software Engineering) <br/>
-      CGPA: 3.98 / 4.00 <br/>
-      Thesis: <em>Latent-Space Anomaly Detection via Explainable AI for Enhancing GAN Robustness</em> <br/>
-      Supervisor: Dr. Debajyoti Karmaker <br/>
-      English: IELTS Academic 7.5 overall (Nov. 2026)
+      B.Sc. in Computer Science & Engineering <br/>
+      CGPA: 3.98 / 4.00
     date: "Feb. 2022 - Apr. 2026"
 
 # ============================================================
