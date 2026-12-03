@@ -35,7 +35,7 @@
 
                         <div class="ml-auto mt-auto text-muted no-break pl-3">
                             <i>
-                                {{ item.date | date: "%b %d" }}
+                                {% if item.date_label %}{{ item.date_label }}{% else %}{{ item.date | date: "%b %d" }}{% endif %}
                             </i>
                         </div>
 
