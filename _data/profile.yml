@@ -22,7 +22,7 @@ positions:
 # Contact & Profiles
 # ============================================================
 
-email: "mahmudrafsan0115@gmail.com"
+email: "mahmud.rafsan.2002@gmail.com"
 
 # cv_link: /assets/files/Rafsan_Mahmud_CV.pdf
 
@@ -47,15 +47,18 @@ short_bio_text_justify: true
 short_bio: >-
   <p>
     <strong>Research Interests</strong><br/>
-    Robust and trustworthy deep learning; explainable AI; computer vision;
-    generative models; anomaly detection; and representation learning.
+    Reliable and trustworthy machine learning; failure detection and model
+    monitoring under distribution shift; reliability of explanations
+    (explainable AI); adversarial robustness; and medical image analysis.
   </p>
 
   <p>
-    My research focuses on developing reliable deep learning systems that can
-    better detect, explain, and withstand anomalous and adversarial behavior.
-    My undergraduate thesis explored latent-space anomaly detection using
-    explainable AI to enhance the robustness of generative adversarial networks.
+    My research asks how we can tell when a deep learning model is becoming
+    unreliable, especially when ground-truth labels are not available. At the
+    ELITE Research Lab, I study behavioral and explanation-based monitoring of
+    image classifiers under progressive corruption. My undergraduate thesis
+    explored latent-space anomaly detection using explainable AI to make
+    generative adversarial networks more robust to adversarial perturbations.
   </p>
 
 # ============================================================
@@ -75,8 +78,11 @@ education:
   - name: "American International University–Bangladesh (AIUB)"
     logo: /assets/images/badges/aiub.png
     position: >-
-      B.Sc. in Computer Science & Engineering <br/>
-      CGPA: 3.98 / 4.00
+      B.Sc. in Computer Science & Engineering (Major: Software Engineering) <br/>
+      CGPA: 3.98 / 4.00 <br/>
+      Thesis: <em>Latent-Space Anomaly Detection via Explainable AI for Enhancing GAN Robustness</em> <br/>
+      Supervisor: Dr. Debajyoti Karmaker <br/>
+      English: IELTS Academic 7.5 overall (Nov. 2026)
     date: "Feb. 2022 - Apr. 2026"
 
 # ============================================================
@@ -96,10 +102,10 @@ education:
 
 awards:
   - name: "Summa Cum Laude"
-    date: "2026"
+    date: "Apr. 2026"
 
-  - name: "Dean's Honor Award"
-    date: "2022 - 2026"
+  - name: "Dean's Honor Award (six times)"
+    date: "Dec. 2022 - Apr. 2026"
 
   - name: "Merit Scholarship"
-    date: "2022 - 2026"
+    date: "Dec. 2022 - Apr. 2026"

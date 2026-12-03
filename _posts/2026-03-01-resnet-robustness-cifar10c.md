@@ -1,37 +1,41 @@
 ---
 layout: blog_post
-title: "Behavioral and Explanation Instability of ResNet-50 Under Progressive Image Corruption"
+title: "Behavioral and Explanation-Based Monitoring of Image Classifier Degradation Under Progressive Corruption"
 date: 2026-03-01
 tags: [PyTorch, Deep Learning, Computer Vision, Model Robustness, Explainable AI, Grad-CAM]
 github: "https://drive.google.com/file/d/1R8HtH83uMluAxAaiHLqOZMQnsFbZ4mN_/view?usp=sharing"
-description: "Evaluated an ImageNet-pretrained ResNet-50 across 75 corruption-severity conditions on CIFAR-10-C to detect early warning signals of accuracy failure using output distribution changes and Grad-CAM explanation instability."
+description: "Built a five-signal Behavioral Degradation Index (BDI) to monitor a CIFAR-10 ResNet-50 across 75 CIFAR-10-C corruption-severity conditions, and found that it tracks severity but gives no early warning of failure."
 ---
 
 ## Overview
 
-High classification accuracy on clean benchmarks does not guarantee reliability when models encounter real-world corruptions such as noise, blur, weather effects, and compression artifacts. In this study, we investigate how an ImageNet-pretrained **ResNet-50** behaves as image corruption becomes progressively more severe across the **CIFAR-10-C** benchmark (covering 15 corruption types and 5 severity levels).
+High accuracy on clean benchmarks does not guarantee reliable behavior when a model meets real-world corruptions such as noise, blur, weather effects, and compression artifacts. A deployed model can keep making predictions while its confidence, decisions, and visual evidence slowly change, and without ground-truth labels this is hard to notice from accuracy alone.
 
-Rather than treating model failure as a single event, we analyze output-level behavioral shifts—such as confidence change, prediction flip rates, and Jensen–Shannon divergence—alongside Grad-CAM spatial explanation instability to determine whether output signals can provide an early warning before performance significantly degrades.
-
----
-
-## Key Highlights & Contributions
-
-* **Comprehensive Benchmark Evaluation:** Evaluated ResNet-50 across 75 corruption–severity conditions (15 corruption types × 5 severity levels) on CIFAR-10-C.
-* **Early Warning Detection:** Quantified how output-level signals change prior to accuracy drops. Behavioral instability measured via Jensen–Shannon divergence provided an early warning for **9 of 15 corruption types**, with an average lead of **2 severity levels** before model accuracy fell below 80%.
-* **Explanation Instability:** Measured spatial evidence shift using Grad-CAM Intersection-over-Union (IoU) between clean and corrupted inputs, revealing a significant increase in mean instability from **0.1840 to 0.3339** as corruption increased.
-* **Performance Impact:** Tracked a steep drop in overall classification accuracy from **97.53%** on clean images down to **64.16%** at the highest corruption severity level.
+This project, carried out at the [ELITE Research Lab](https://elitelab.ai/), asks whether behavioral and explanation-based signals can characterize, and ideally warn about, the degradation of an image classifier as corruption becomes progressively more severe.
 
 ---
 
-## Methodology & Metrics
+## Approach
 
-1. **Confidence & Flip Rate:** Measured changes in top-1 maximum Softmax probabilities and the frequency at which corruption caused the predicted class to flip.
-2. **Behavioral Instability (JSD):** Utilized Jensen–Shannon Divergence across full Softmax output distributions between clean and corrupted image pairs to capture subtle distributional shifts that top-1 accuracy misses.
-3. **Grad-CAM Stability:** Evaluated spatial saliency map overlap (IoU) to observe how feature relevance maps destabilize under noise and atmospheric perturbations.
+* **Model:** An ImageNet-pretrained **ResNet-50** fine-tuned on CIFAR-10 (**97.53%** clean accuracy).
+* **Benchmark:** **75 CIFAR-10-C conditions** (15 corruption types &times; 5 severity levels).
+* **Behavioral Degradation Index (BDI):** Five standardized, equally weighted signals: confidence change, Jensen–Shannon divergence, prediction flip rate, prediction-margin degradation, and Grad-CAM explanation instability.
+* **Four-level framework:** behavioral shift &rarr; decision instability &rarr; explanation shift &rarr; performance failure, with adaptive Q95 warning thresholds and a failure threshold of 90% of clean accuracy.
+* **Analysis:** correlation and monotonicity analysis, leave-one-corruption-out calibration, multicollinearity (VIF), multiple regression, and leave-one-signal-out ablation.
+
+---
+
+## Key Findings
+
+* The BDI tracked corruption severity (**Spearman &rho; = 0.52**), and Grad-CAM instability was the strongest individual signal (&rho; = 0.54).
+* Only **3 of 15** corruptions followed the full four-level sequence.
+* **Negative result:** the BDI gave **no early warning** for any of the 13 corruptions that failed, under both the Q95 protocol and leave-one-corruption-out calibration.
+* VIF and ablation analyses showed that Grad-CAM instability was the least redundant signal.
+
+These results support behavioral and explanation signals for *characterizing* degradation, and motivate label-free monitoring signals and different calibration strategies for reliable early warning.
 
 ---
 
 ## Manuscript & Resources
 
-* **Full Paper / Manuscript:** [Read the PDF on Google Drive](https://drive.google.com/file/d/1R8HtH83uMluAxAaiHLqOZMQnsFbZ4mN_/view?usp=sharing)
+* **Manuscript (in preparation for conference submission):** [Read the PDF on Google Drive](https://drive.google.com/file/d/1R8HtH83uMluAxAaiHLqOZMQnsFbZ4mN_/view?usp=sharing)

@@ -8,14 +8,20 @@ pub_date: "2025"
 
 authors:
   - Rafsan Mahmud
+  - Akid Mahmud
+  - Ishtiak Billah Emon
+  - M. Shahriar Alam Shajid
+  - Abhijit Bhowmik
   - Debajyoti Karmaker
 
 abstract: >-
-  Developed an explainable anomaly detection framework for identifying adversarial
-  perturbations in GAN latent spaces. Proposed a dual-autoencoder approach combining
-  a deterministic LatentExplainer and a variational LatentVAE to model deviations
-  from the learned latent manifold, evaluated across WGAN-GP and StyleGAN2 using
-  MNIST, CIFAR-10, and CelebA under FGSM, PGD, and CW attacks.
+  An explainable latent-space anomaly detection framework that detects adversarial
+  perturbations in GAN latent spaces before image synthesis, without retraining the
+  generator. Latent-space detectors (LatentExplainer and LatentVAE) are benchmarked
+  against Baseline, Enhanced XAI, and image-space (MagNet) detectors across WGAN-GP and
+  StyleGAN2-inspired models on MNIST, CIFAR-10, and CelebA, under FGSM, PGD,
+  Carlini–Wagner, and an adaptive white-box attack. Detection depends strongly on
+  perturbation strength, with AUROC approaching 1.0 at strong perturbation levels.
 
 cover: /assets/images/covers/thesis_cover.jpg
 
