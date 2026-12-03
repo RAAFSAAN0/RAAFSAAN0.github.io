@@ -260,7 +260,8 @@ navbar_title: CV
 
                 <!-- Download CV -->
                 <a
-                    href="https://drive.google.com/uc?export=download&id=1sWr7JcOmN2T10zFaFnQMhGplpuFHFeRo"
+                    href="{{ '/assets/CV.pdf' | relative_url }}"
+                    download="Rafsan_Mahmud_CV.pdf"
                     class="cv-btn cv-btn-primary"
                 >
                     <i class="fas fa-download"></i>
@@ -269,7 +270,7 @@ navbar_title: CV
 
                 <!-- Open CV -->
                 <a
-                    href="https://drive.google.com/file/d/1sWr7JcOmN2T10zFaFnQMhGplpuFHFeRo/view?usp=sharing"
+                    href="{{ '/assets/CV.pdf' | relative_url }}"
                     class="cv-btn cv-btn-secondary"
                     target="_blank"
                     rel="noopener noreferrer"
@@ -302,11 +303,10 @@ navbar_title: CV
 
         <div class="cv-pdf-container">
 
-            <!-- Google Drive CV Preview -->
+            <!-- CV Preview (PDF hosted in this repository) -->
             <iframe
-                src="https://drive.google.com/file/d/1sWr7JcOmN2T10zFaFnQMhGplpuFHFeRo/preview"
+                src="{{ '/assets/CV.pdf' | relative_url }}#view=FitH"
                 title="Rafsan Mahmud Curriculum Vitae"
-                allow="autoplay"
             ></iframe>
 
         </div>

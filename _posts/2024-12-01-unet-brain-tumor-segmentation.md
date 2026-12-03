@@ -3,10 +3,10 @@ layout: blog_post
 title: "Comparative Analysis of U-Net Variants for Brain Tumor Segmentation"
 date: 2025-01-02
 github: "https://github.com/RAAFSAAN0/Brain-Tumor-Segmentation"
-description: "A comparative study of 3D U-Net, Residual 3D U-Net, and U-Net 3+ for brain tumor MRI segmentation using the BraTS20 benchmark."
+description: "Compared a baseline 3D U-Net, a residual 3D U-Net, and U-Net 3+ for multi-class brain tumor segmentation on multimodal MRI (BraTS20)."
 tags:
   - TensorFlow
-  - PyTorch
+  - Keras
   - Medical Imaging
   - BraTS20
 ---
@@ -25,22 +25,24 @@ The following three architectures were implemented, trained, and benchmarked:
 
 All models were evaluated using the **BraTS20** brain tumor segmentation dataset.
 
+## My Contribution
+
+I implemented the baseline 3D U-Net and contributed to the residual variant. All models were trained on multimodal **128 &times; 128 &times; 48** MRI volumes.
+
 ## Evaluation Metrics
 
-Model performance was validated using standard volumetric segmentation metrics:
+Models were evaluated with:
 
-- **Dice Similarity Coefficient (DSC)**
-- **Jaccard Index (IoU)**
-- **Mean Intersection over Union (mIoU)**
-
-These metrics quantify the overlap and boundary precision between predicted tumor masks and expert ground-truth segmentations.
+- **Dice coefficient** and **Jaccard index**
+- **Mean IoU**
+- **Precision, sensitivity, and specificity**
 
 ## Results
 
-**U-Net 3+** achieved the strongest overall segmentation performance across all evaluated metrics, particularly on enhancing and core tumor regions. The results demonstrate that full-scale feature aggregation provides substantial precision gains over standard volumetric skip connections in medical image segmentation.
+**U-Net 3+** achieved the highest test mean IoU (**0.944**, compared with **0.832** for the baseline 3D U-Net), showing that full-scale feature aggregation gives clear gains over standard skip connections.
 
 ## Technologies
 
-- **Frameworks:** TensorFlow, PyTorch
+- **Frameworks:** TensorFlow, Keras
 - **Domain:** Medical Image Analysis, Semantic Segmentation
-- **Dataset:** BraTS 2020 Benchmark
+- **Dataset:** BraTS 2020

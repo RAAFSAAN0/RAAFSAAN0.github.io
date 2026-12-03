@@ -34,42 +34,68 @@
             </div>
 
             <div class="research-location">
-                Dhaka, Bangladesh
+                Remote &middot; Advisor: Md. Kishor Morol
             </div>
 
             <div class="research-project-title">
                 <i class="fas fa-project-diagram mr-1"></i>
-                Monitoring Model Degradation Under Progressive Image Corruption
+                Behavioral and Explanation-Based Monitoring of Image Classifier Degradation Under Progressive Corruption
             </div>
 
             <ul class="research-bullets">
 
                 <li>
-                    Investigating model degradation, behavioral instability, and
-                    explainability shifts in deep neural networks under
-                    progressive image corruption.
+                    Designed a five-signal
+                    <strong>Behavioral Degradation Index (BDI)</strong>
+                    combining confidence change, Jensen–Shannon divergence,
+                    prediction flips, margin degradation, and Grad-CAM
+                    instability to monitor an ImageNet-pretrained
+                    <strong>ResNet-50</strong> fine-tuned on CIFAR-10
+                    (97.53% clean accuracy).
                 </li>
 
                 <li>
-                    Evaluating <strong>ResNet-50</strong> across
-                    <strong>15 corruption types</strong> and
-                    <strong>5 severity levels</strong> using confidence,
-                    prediction flips, Jensen–Shannon divergence, margin
-                    degradation, and Grad-CAM instability.
+                    Evaluated it on <strong>75 CIFAR-10-C conditions</strong>
+                    (15 corruptions &times; 5 severities) with a four-level
+                    framework (behavioral shift &rarr; decision instability
+                    &rarr; explanation shift &rarr; performance failure); only
+                    3 of 15 corruptions followed the full sequence.
                 </li>
 
                 <li>
-                    Developing a multi-signal
-                    <strong>Behavioral Degradation Index (BDI)</strong> with
-                    adaptive thresholding to characterize degradation
-                    trajectories and investigate early-warning signals of
-                    performance failure.
+                    Key finding: the BDI tracked severity (Spearman
+                    &rho; = 0.52) but gave no early warning for any of the 13
+                    corruptions that failed, under both Q95 and
+                    leave-one-corruption-out calibration. This negative result
+                    motivates label-free monitoring signals; VIF and ablation
+                    analyses showed Grad-CAM instability was the least
+                    redundant signal.
+                </li>
+
+            </ul>
+
+            <div class="research-project-title">
+                <i class="fas fa-project-diagram mr-1"></i>
+                C-SINDy: Contractive Sparse Identification of Nonlinear Input-Output Models
+            </div>
+
+            <ul class="research-bullets">
+
+                <li>
+                    Implemented and ran the benchmark experiments for
+                    <strong>C-SINDy</strong>, a convex method that learns
+                    sparse, human-readable nonlinear input-output models with a
+                    certified contraction (free-run stability) guarantee for
+                    any input.
                 </li>
 
                 <li>
-                    Conducting leave-one-corruption-out validation, signal
-                    ablation, multicollinearity analysis, and regression-based
-                    evaluation.
+                    On four public system-identification benchmarks, certified
+                    models stayed within 4% of the unconstrained model's
+                    free-run error on Wiener–Hammerstein (16.7 vs. 16.0 mV) and
+                    outperformed ARX and SINDy baselines across disjoint-window
+                    comparisons; also studied noise robustness and the
+                    certificate's generalization limits.
                 </li>
 
             </ul>
@@ -102,12 +128,12 @@
                 </div>
 
                 <div class="research-date">
-                    Dec 2024 – Apr 2026
+                    Dec 2024 – Nov 2025
                 </div>
             </div>
 
             <div class="research-location">
-                Dhaka, Bangladesh
+                Dhaka, Bangladesh &middot; Supervisor: Dr. Debajyoti Karmaker
             </div>
 
             <div class="research-project-title">
@@ -118,35 +144,29 @@
             <ul class="research-bullets">
 
                 <li>
-                    Developed an explainable anomaly detection framework for
-                    identifying adversarial perturbations in GAN latent spaces.
+                    Co-developed, in a four-student team, an explainable
+                    <strong>PyTorch</strong> framework that detects adversarial
+                    perturbations in GAN latent spaces before image synthesis.
                 </li>
 
                 <li>
-                    Proposed a dual-autoencoder approach combining a deterministic
-                    <strong>LatentExplainer</strong> and a variational
-                    <strong>LatentVAE</strong> to model deviations from the learned
-                    latent manifold.
+                    Benchmarked latent-space detectors
+                    (<strong>LatentExplainer</strong>,
+                    <strong>LatentVAE</strong>) against Baseline, Enhanced XAI,
+                    and image-space (MagNet) detectors on five pipelines
+                    (<strong>WGAN-GP</strong> and
+                    <strong>StyleGAN2</strong>-inspired models;
+                    <strong>MNIST</strong>, <strong>CIFAR-10</strong>,
+                    <strong>CelebA</strong>) under <strong>FGSM</strong>,
+                    <strong>PGD</strong>, <strong>Carlini–Wagner</strong>, and
+                    an adaptive white-box attack.
                 </li>
 
                 <li>
-                    Investigated the proposed framework across
-                    <strong>WGAN-GP</strong> and <strong>StyleGAN2</strong>
-                    architectures using <strong>MNIST</strong>,
-                    <strong>CIFAR-10</strong>, and <strong>CelebA</strong>
-                    datasets.
-                </li>
-
-                <li>
-                    Evaluated the framework under adversarial attacks including
-                    <strong>FGSM</strong>, <strong>PGD</strong>, and
-                    <strong>CW</strong>.
-                </li>
-
-                <li>
-                    Investigated latent-space representations and explainability
-                    as mechanisms for detecting adversarial perturbations in
-                    generative models.
+                    Found that detection depends strongly on perturbation
+                    strength: LatentVAE AUROC under the adaptive attack on
+                    WGAN-GP/MNIST rose from 0.52 at &epsilon; = 0.1 to 0.997 at
+                    &epsilon; = 0.7.
                 </li>
 
             </ul>
@@ -190,35 +210,15 @@
             <ul class="research-bullets">
 
                 <li>
-                    Investigated software behavior across web and mobile
-                    applications to identify functional inconsistencies,
-                    usability issues, and potential sources of system
-                    degradation.
+                    Analyzed product architectures to identify system
+                    bottlenecks; designed and executed functional testing
+                    pipelines and usability studies.
                 </li>
 
                 <li>
-                    Designed and executed structured functional and regression
-                    testing workflows to systematically evaluate product
-                    modules and validate expected system behavior.
-                </li>
-
-                <li>
-                    Analyzed observed failures and documented reproducible
-                    defect patterns, supporting evidence, and potential causes
-                    to facilitate technical investigation and resolution.
-                </li>
-
-                <li>
-                    Conducted systematic analysis of product requirements,
-                    testing workflows, and quality assurance processes to
-                    identify opportunities for improving reliability and
-                    development practices.
-                </li>
-
-                <li>
-                    Collaborated with developers during iterative investigation
-                    and validation cycles, contributing to evidence-based
-                    debugging and quality improvement.
+                    Formulated data-driven recommendations for features and
+                    workflows to improve application quality and user
+                    experience.
                 </li>
 
             </ul>
