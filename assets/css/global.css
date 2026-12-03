@@ -3,7 +3,7 @@
 /* ============================================================
    GOOGLE FONTS IMPORT
    ============================================================ */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap');
+/* Fonts (Inter, Source Serif 4, Source Code Pro) are loaded in _layouts/default.html */
 
 /* ============================================================
    THEME VARIABLES
@@ -832,4 +832,230 @@ div.lazy {
     .grid-item a {
         overflow-wrap: anywhere;
     }
+}
+
+
+/* ============================================================
+   ACADEMIC REFRESH (Dec 2026)
+   Serif headings + muted ink/navy palette + warm paper background.
+   This whole block can be deleted to return to the previous look.
+   ============================================================ */
+
+:root {
+    --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+    --bg-main: #f7f6f2;
+    --text-primary: #2b2f36;
+    --text-heading: #1c2430;
+    --text-muted: #626a75;
+    --text-secondary: #3b414a;
+    --card-border: #e7e4dc;
+    --card-shadow: 0 1px 2px rgba(28, 36, 48, 0.04);
+    --navbar-bg: rgba(247, 246, 242, 0.92);
+    --navbar-border: #e7e4dc;
+    --border-color: #e7e4dc;
+    --timeline-line: #e7e4dc;
+    --timeline-dot-border: #2b4c7e;
+    --link-color: #2b4c7e;
+    --link-hover: #1a3156;
+    --accent-soft: #edf1f6;
+    --hover-bg: #efede7;
+    --active-bg: #e7e4dc;
+    --research-pos: #1c2430;
+    --research-title: #2b2f36;
+    --research-detail: #4a515b;
+}
+
+/* Higher specificity than :root so dark mode still wins */
+:root[data-theme="dark"] {
+    --bg-main: #0f141b;
+    --text-primary: #cfd5dd;
+    --text-heading: #f1f3f6;
+    --text-muted: #96a0ad;
+    --text-secondary: #b4bcc7;
+    --card-bg: #171d26;
+    --card-border: rgba(255, 255, 255, 0.08);
+    --card-shadow: none;
+    --navbar-bg: rgba(15, 20, 27, 0.92);
+    --navbar-border: rgba(255, 255, 255, 0.08);
+    --border-color: #2a323e;
+    --timeline-line: #2a323e;
+    --hover-bg: #232b36;
+    --active-bg: #2e3743;
+    --research-pos: #f1f3f6;
+    --research-title: #e2e6eb;
+    --research-detail: #c3cad3;
+    --link-color: #9cb6da;
+    --link-hover: #c3d3ea;
+    --accent-soft: rgba(156, 182, 218, 0.14);
+    --timeline-dot-border: #9cb6da;
+}
+
+/* Page background (Bootstrap's .bg-light on <body>) */
+body.bg-light {
+    background-color: var(--bg-main) !important;
+}
+
+/* Serif display type */
+h1, h2, h3, h4, h5,
+.h1, .h2, .h3, .h4, .h5,
+.card .h1,
+.navbar .navbar-brand,
+.publication-card h5,
+.publication-card .h5 {
+    font-family: var(--font-serif);
+    letter-spacing: -0.005em;
+}
+
+.card .h1 {
+    font-weight: 600 !important;
+    letter-spacing: -0.01em;
+}
+
+.navbar .navbar-brand {
+    font-weight: 600;
+    font-size: 1.3rem;
+}
+
+/* Section headers: "News", "Research Experience", etc. */
+h6.p-3,
+h6.border-bottom {
+    font-family: var(--font-serif);
+    font-size: 1.12rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    padding: 1rem 1.25rem !important;
+}
+
+h6.p-3 i,
+h6.border-bottom i {
+    color: var(--link-color);
+    font-size: 0.85em;
+    margin-right: 0.3rem;
+}
+
+/* Publication titles in lists */
+.publication-card h5.text-dark,
+.my-3 h5.text-dark {
+    font-family: var(--font-serif);
+    font-weight: 600 !important;
+    font-size: 1.12rem !important;
+}
+
+/* Links: one muted navy accent everywhere */
+a,
+.text-primary {
+    color: var(--link-color) !important;
+}
+
+a:hover {
+    color: var(--link-hover) !important;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    text-decoration-thickness: 1px;
+}
+
+.navbar a:hover,
+a.badge:hover,
+a.btn:hover {
+    text-decoration: none;
+}
+
+.navbar .navbar-brand {
+    color: var(--text-heading) !important;
+}
+
+.navbar .nav-link {
+    color: var(--text-muted) !important;
+}
+
+.navbar .nav-link:hover,
+.navbar-nav .nav-item.active .nav-link,
+.navbar-nav .nav-link.active {
+    color: var(--text-heading) !important;
+}
+
+/* Buttons & badges: replace bright Bootstrap blue / teal */
+.btn-primary,
+.badge-primary {
+    background-color: var(--link-color) !important;
+    border-color: var(--link-color) !important;
+    color: #fff !important;
+}
+
+[data-theme="dark"] .btn-primary,
+[data-theme="dark"] .badge-primary {
+    color: #0f141b !important;
+}
+
+.badge-info {
+    background-color: var(--accent-soft) !important;
+    color: var(--link-color) !important;
+    font-weight: 600;
+}
+
+.badge-dark {
+    background-color: var(--text-heading) !important;
+    color: #fff !important;
+}
+
+a.badge-dark:hover {
+    background-color: var(--link-color) !important;
+}
+
+[data-theme="dark"] .badge-dark {
+    background-color: #2a3442 !important;
+}
+
+/* Cards: flatter, quieter */
+.card,
+.rounded-xl,
+.card-img-overlay {
+    border-radius: 0.6rem !important;
+}
+
+.rounded-xl-top {
+    border-top-left-radius: 0.6rem !important;
+    border-top-right-radius: 0.6rem !important;
+}
+
+.rounded-xl-bottom {
+    border-bottom-right-radius: 0.6rem !important;
+    border-bottom-left-radius: 0.6rem !important;
+}
+
+.bg-white.shadow-sm,
+.bg-white.rounded-xl {
+    border: 1px solid var(--card-border);
+    box-shadow: var(--card-shadow) !important;
+}
+
+.navbar.shadow-sm {
+    box-shadow: none !important;
+}
+
+/* Breathing room between home-page sections */
+.container-lg > .my-3,
+.container-lg > .card {
+    margin-top: 1.25rem !important;
+    margin-bottom: 1.25rem !important;
+}
+
+/* Honors icon: muted gold instead of bright orange */
+.fa-award {
+    color: #a07a2c !important;
+}
+
+/* Keep the year timeline quiet */
+#navbar-year .nav-link {
+    color: var(--text-muted) !important;
+}
+
+#navbar-year .nav-link:hover,
+#navbar-year .nav-link.active {
+    color: var(--text-heading) !important;
+    text-decoration: none;
+}
+
+[data-theme="dark"] body.bg-light {
+    background-color: var(--bg-main) !important;
 }
